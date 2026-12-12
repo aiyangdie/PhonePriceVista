@@ -27,6 +27,9 @@ jobs:
           const report = require(process.env.RUNNER_TEMP + '/summary.json');
           if (report.error) throw new Error(report.error.code);
           console.log('Audit totals', JSON.stringify(report.audit?.metadata?.vulnerabilities));
+          for (const [dep,item] of Object.entries(report.audit.vulnerabilities)) {
+            if (item.severity === 'high' || item.severity === 'critical' || item.isDirect) console.log('Upgrade review',dep,item.severity,item.fixAvailable?.version || '')
+          }
           for (const key of new Set([...Object.keys(previous), ...Object.keys(updated)])) {
             const entry = updated[key] || null;
             if (!key.startsWith('node_modules/') || JSON.stringify(previous[key] || null) === JSON.stringify(entry)) continue;
