@@ -63,18 +63,20 @@ PhonePriceVista 做的事很直接：把这段文字拆成结构化字段，变�
 ## 两种运行方式
 
 **方式一：纯前端（默认）**
-报价数据已内置在前端，`npm run dev` 直接可用。适合展示、演示，也适合当一份可以随时查的价目表。
+报价数据已内置在前端，`npm start` 直接可用。适合展示、演示，也适合当一份可以随时查的价目表。
 
 **方式二：接后端（可选）**
 启动 `server/` 里的 Node 服务，前端检测到接口可用会自动切到接口模式，解锁数据管理、爬虫补图和图片代理。
 
 ## 快速开始
 
+前端使用 Node.js 22.12 或更高版本。构建工具已迁移到 Vite，使用 `npm test` 运行离线测试，使用 `npm run build` 执行类型检查并生成 `build/`。默认发布路径为 `/PhonePriceVista/`，部署到独立域名根目录时设置 `PUBLIC_URL=/`。
+
 ```bash
 git clone https://github.com/aiyangdie/PhonePriceVista.git
 cd PhonePriceVista
-npm install
-npm run dev
+npm ci --legacy-peer-deps
+npm start
 ```
 
 打开 `http://localhost:3000` 就能看到完整界面，不需要配置数据库。
@@ -83,11 +85,12 @@ npm run dev
 
 ```bash
 cd server
-npm install
+npm ci
+test -f .env || cp .env.example .env  # 首次使用请填写本机数据库配置
 npm run dev
 ```
 
-后端默认跑在 `http://localhost:3001`，数据库连接见 `server/.env.example`。前端通过 `.env` 里的 `REACT_APP_API_URL` 指向接口地址。
+后端默认跑在 `http://localhost:3001`，数据库连接见 `server/.env.example`。前端默认使用 `http://localhost:3001/api`。如需修改，可在项目根目录复制 `.env.example` 为 `.env`，调整 `REACT_APP_API_URL` 后重启前端。以 `REACT_APP_` 开头的变量会进入浏览器，请勿填写密钥。
 
 ## 项目结构
 
