@@ -41,9 +41,17 @@ jobs:
         JS
     - name: Install client dependencies
       run: npm ci --legacy-peer-deps --no-fund
+    - name: Check front-end dependencies and tests
+      run: |
+        npm audit --legacy-peer-deps --audit-level=high
+        npm test
     - name: Build client
       run: npm run build
       env:
         CI: "false"
         PUBLIC_URL: /PhonePriceVista/
-        DISABLE_ESLINT_PLUGIN: "true"
+    - name: Check the Pages entry point
+      run: |
+        test -s build/index.html
+        grep -q '/PhonePriceVista/assets/' build/index.html
+        test -e build/manifest.json

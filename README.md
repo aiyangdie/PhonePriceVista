@@ -70,6 +70,8 @@ PhonePriceVista 做的事很直接：把这段文字拆成结构化字段，变�
 
 ## 快速开始
 
+前端使用 Node.js 22.12 或更高版本。构建工具已迁移到 Vite，使用 `npm test` 运行离线测试，使用 `npm run build` 执行类型检查并生成 `build/`。默认发布路径为 `/PhonePriceVista/`，部署到独立域名根目录时设置 `PUBLIC_URL=/`。
+
 ```bash
 git clone https://github.com/aiyangdie/PhonePriceVista.git
 cd PhonePriceVista
